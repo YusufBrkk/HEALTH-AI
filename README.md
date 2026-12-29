@@ -1,6 +1,6 @@
 ﻿# HealthAI — Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı
 
-BM523 dersi kapsamında geliştirilen, web tabanlı bir sağlık soru–cevap asistanı prototipidir.
+Sağlık sorularına genel bilgilendirme amaçlı yanıt veren, web tabanlı bir soru–cevap asistanı prototipidir.
 
 > **Önemli:** Bu proje bir eğitim prototipidir. Tıbbi tanı, tedavi veya ilaç önerisi vermez. Her yanıtta bilgilendirme uyarısı gösterilir; acil belirti içeren mesajlarda 112 yönlendirmesi öne çıkar.
 

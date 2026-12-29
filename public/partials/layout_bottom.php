@@ -3,7 +3,7 @@
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="footer-brand"><span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span><strong class="text-white fs-5">HealthAI</strong></div>
-        <p class="footer-text mt-3">Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı. BM523 ön raporu kapsamında geliştirilen eğitim prototipi; güvenilir kaynaklara dayalı, sade ve anlaşılır genel sağlık bilgilendirmesi sunar.</p>
+        <p class="footer-text mt-3">Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı. Güvenilir kaynaklara dayalı, sade ve anlaşılır genel sağlık bilgilendirmesi sunan bir eğitim prototipidir.</p>
         <div class="footer-note mt-3"><i class="bi bi-exclamation-triangle"></i><p><strong>Sınırlama:</strong> Bu sistem doktor değildir, teşhis koymaz ve tedavi önermez. Acil veya hayati belirtilerde <strong>112</strong>’yi arayın.</p></div>
       </div>
       <div class="col-lg-3 col-6">
@@ -25,7 +25,7 @@
     </div>
     <div class="footer-divider"></div>
     <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span class="footer-copy">© 2026 HealthAI · BM523 Ön Rapor Prototipi</span>
+      <span class="footer-copy">© 2026 HealthAI</span>
       <span class="footer-copy">Tasarım altyapısı: Hostly Hosting kurumsal temasından uyarlanmıştır</span>
     </div>
   </div>

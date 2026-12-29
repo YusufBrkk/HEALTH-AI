@@ -9,7 +9,7 @@ $userName = $_SESSION['user_name'] ?? null;
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı (BM523 prototip)">
+  <meta name="description" content="Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı prototipi">
   <?= csrf_meta() ?>
   <title><?= e($pageTitle) ?> · HealthAI</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">

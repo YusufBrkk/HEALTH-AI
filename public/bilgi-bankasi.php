@@ -30,7 +30,7 @@ require __DIR__ . '/partials/layout_top.php';
 </section>
 
 <div class="container py-4">
-  <div class="pr-info-note mb-4"><i class="bi bi-info-circle-fill"></i><div>Bu kayıtlar <strong>genel bilgilendirme</strong> amaçlıdır; tanı, ilaç dozu veya tedavi reçetesi içermez. Ödev/sunum öncesinde MedQuAD (abachaa/MedQuAD, CC BY 4.0) ile doğrulanmalıdır.</div></div>
+  <div class="pr-info-note mb-4"><i class="bi bi-info-circle-fill"></i><div>Bu kayıtlar <strong>genel bilgilendirme</strong> amaçlıdır; tanı, ilaç dozu veya tedavi reçetesi içermez. Kullanmadan önce MedQuAD (abachaa/MedQuAD, CC BY 4.0) ile doğrulanmalıdır.</div></div>
 
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div class="filter-tabs">
