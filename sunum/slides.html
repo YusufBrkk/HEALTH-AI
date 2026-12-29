@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>HealthAI - BM523 Ön Rapor Sunumu</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #12233f; background: #fff; font-size: 15px; }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    padding: 42px 60px 46px; background: #f8f9fa; page-break-after: always;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .slide.dark { color: #fff; background: linear-gradient(116deg, #041f49 0%, #0052cc 56%, #067b9e 100%); }
+  .slide.dark::before { content:""; position:absolute; inset:0; background-image: radial-gradient(rgba(255,255,255,.13) .9px, transparent .9px); background-size: 24px 24px; opacity:.22; }
+  .slide.dark::after { content:""; position:absolute; width:680px; height:680px; border:1px solid rgba(255,255,255,.09); border-radius:50%; right:-240px; top:-300px; box-shadow:0 0 0 85px rgba(255,255,255,.025),0 0 0 170px rgba(255,255,255,.015); }
+  .slide.dark > *:not(.footer) { position: relative; z-index: 2; }
+  .kicker { display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#0052cc; background:#eaf1ff; border:1px solid #cfe0ff; padding:5px 11px; border-radius:5px; margin-bottom:10px; }
+  .dark .kicker { color:#fff; background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.25); }
+  h1 { font-size:31px; line-height:1.18; letter-spacing:-.6px; margin:0 0 6px; font-weight:800; }
+  h2 { font-size:20px; margin:0 0 8px; font-weight:800; color:#041f49; }
+  .sub { color:#66788e; font-size:14px; margin:0 0 18px; }
+  .dark .sub { color:#d2e2f5; }
+  .accent { width:74px; height:4px; background:#05c5cf; border-radius:3px; margin:12px 0 20px; }
+  .footer { position:absolute; z-index:3; left:60px; right:60px; bottom:20px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#8b99ac; border-top:1px solid #e4eaf2; padding-top:10px; }
+  .dark .footer { color:rgba(255,255,255,.65); border-color:rgba(255,255,255,.18); }
+  .footer strong { color:#0052cc; }
+  .dark .footer strong { color:#67e8d1; }
+  .grid { display:grid; gap:14px; }
+  .g2 { grid-template-columns:1fr 1fr; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g4 { grid-template-columns:repeat(4,1fr); }
+  .card { background:#fff; border:1px solid #e4eaf2; border-radius:12px; padding:16px 18px; box-shadow:0 4px 16px rgba(18,35,63,.05); }
+  .card .num { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#0052cc,#0d7ddb); color:#fff; display:grid; place-items:center; font-weight:800; font-size:13px; margin-bottom:9px; }
+  .card h3 { font-size:15px; margin:0 0 5px; font-weight:800; color:#041f49; }
+  .card p, .card li { font-size:13px; line-height:1.5; color:#4c5c76; margin:0; }
+  .card ul { margin:6px 0 0; padding-left:17px; }
+  .badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#eaf1ff; color:#0052cc; }
+  .badge.teal { background:#e6f9fa; color:#008c96; }
+  .badge.green { background:#e8f7ef; color:#0d6b3c; }
+  .badge.warn { background:#fff3e0; color:#b4690e; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { background:#eef4ff; color:#041f49; font-weight:800; text-align:left; padding:9px 11px; border-bottom:2px solid #0052cc; }
+  td { padding:8px 11px; border-bottom:1px solid #eef2f8; color:#3d4c66; vertical-align:top; }
+  tr:nth-child(even) td { background:#fafcff; }
+  .stat { background:#fff; border:1px solid #e4eaf2; border-radius:12px; padding:14px; text-align:center; box-shadow:0 4px 16px rgba(18,35,63,.05); }
+  .stat strong { display:block; font-size:26px; font-weight:800; color:#0052cc; line-height:1.1; }
+  .stat span { font-size:11.5px; color:#66788e; }
+  .flow { display:flex; align-items:stretch; gap:10px; }
+  .step { flex:1; background:#fff; border:1px solid #e4eaf2; border-top:3px solid #05c5cf; border-radius:10px; padding:13px 12px; text-align:center; box-shadow:0 4px 12px rgba(18,35,63,.05); }
+  .step b { display:grid; place-items:center; width:28px; height:28px; margin:0 auto 8px; border-radius:50%; background:#0052cc; color:#fff; font-size:12px; }
+  .step strong { display:block; font-size:13px; color:#041f49; margin-bottom:4px; }
+  .step span { font-size:11.5px; color:#66788e; line-height:1.4; }
+  .arrow { align-self:center; color:#05c5cf; font-size:20px; font-weight:800; }
+  .bar-row { margin-bottom:10px; }
+  .bar-row div:first-child { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px; }
+  .track { height:8px; background:#e8eef7; border-radius:999px; overflow:hidden; }
+  .fill { height:100%; background:linear-gradient(90deg,#0052cc,#05c5cf); border-radius:999px; }
+  .shot { border:1px solid #dfe8f0; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(18,35,63,.1); background:#fff; }
+  .shot img { display:block; width:100%; height:214px; object-fit:cover; object-position:top center; }
+  .shot small { display:block; padding:6px 10px; font-size:11px; font-weight:700; color:#041f49; background:#fff; border-top:1px solid #eef2f8; }
+  .quote { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); border-radius:10px; padding:14px 18px; font-size:13px; line-height:1.55; }
+  .ref { font-size:12.5px; line-height:1.55; color:#46587a; margin-bottom:9px; }
+  .ref strong { color:#041f49; }
+  .cover-title { font-size:46px; line-height:1.12; letter-spacing:-1.5px; margin:14px 0 14px; max-width:900px; }
+  .cover-title span { color:#67e8d1; display:block; }
+  .glass { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.24); border-radius:14px; backdrop-filter:blur(8px); padding:18px 22px; }
+  .cover-meta { margin-top:28px; display:flex; gap:26px; font-size:14px; color:#dce9f8; }
+  .cover-meta b { color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- 1 · KAPAK -->
+<section class="slide dark">
+  <span class="kicker">BM523 · ÖN RAPOR SUNUMU</span>
+  <div class="cover-title">Yapay Zekâ Destekli<br><span>Sağlık Soru–Cevap Asistanı</span></div>
+  <p class="sub" style="font-size:18px;max-width:820px">Güvenilir tıbbi kaynaklara dayalı, sade ve anlaşılır genel sağlık bilgilendirmesi için web tabanlı prototip <b>HealthAI</b></p>
+  <div class="accent" style="margin:22px 0"></div>
+  <div class="grid g3" style="max-width:900px">
+    <div class="glass"><div style="font-size:11px;color:#67e8d1;font-weight:800;letter-spacing:1px">VERİ SETİ</div><div style="font-size:20px;font-weight:800;margin-top:4px">MedQuAD · 47.457</div></div>
+    <div class="glass"><div style="font-size:11px;color:#67e8d1;font-weight:800;letter-spacing:1px">PROTOTİP</div><div style="font-size:20px;font-weight:800;margin-top:4px">PHP · MySQL · YZ API</div></div>
+  </div>
+  <div class="cover-meta"><span>Hazırlanma: <b>29 Aralık 2026</b></span><span>Kapsam: <b>Konu, veri seti, yöntem, değerlendirme, ilk bulgu</b></span></div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>1 / 12</strong></span></div>
+</section>
+
+<!-- 2 · KONU VE PROBLEM -->
+<section class="slide">
+  <span class="kicker">1) KONU VE PROBLEM</span>
+  <h1>Sağlık bilgisine erişimde güvenilirlik ve anlaşılabilirlik sorunu</h1>
+  <p class="sub">İnternet, sağlık sorunları için ilk başvuru kaynağı; ancak bilgi kalitesi ve tıbbi dil engelleri ciddi risk taşıyor.</p>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card"><div class="num">1</div><h3>Yanlış / eksik içerik</h3><p>İnternetteki sağlık bilgilerinin bir kısmı bilimsel dayanağı olmayan, eksik veya hatalı içeriklerden oluşuyor; bu da yanlış sağlık değerlendirmelerine yol açıyor.</p></div>
+    <div class="card"><div class="num">2</div><h3>Karmaşık tıbbi terimler</h3><p>Tıbbi dilin uzmanlara yönelik olması, bireylerin hastalık, belirti ve tedavi bilgilerini doğru anlamasını zorlaştırıyor.</p></div>
+    <div class="card"><div class="num">3</div><h3>Güvenilir kaynağa erişim</h3><p>NIH / MedlinePlus gibi otoriter kaynaklar dağınık ve İngilizce ağırlıklı; kullanıcı dostu, Türkçe ve atıflı bir arayüz gerekiyor.</p></div>
+  </div>
+  <div class="card" style="border-left:4px solid #05c5cf;background:#f0fbff">
+    <h3>Hedef</h3>
+    <p>Doğal dilde sorulan genel sağlık sorularına <b>güvenilir kaynaklara dayanan, sade, anlaşılır ve kaynak gösteren</b> web tabanlı bir YZ asistanı geliştirmek. <b>Sınır:</b> Sistem doktor değildir; tanı koymaz, tedavi veya ilaç dozu önermez.</p>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>2 / 12</strong></span></div>
+</section>
+
+<!-- 3 · HEDEFLER -->
+<section class="slide">
+  <span class="kicker">1) AMAÇ VE HEDEFLER</span>
+  <h1>Projenin altı somut hedefi</h1>
+  <p class="sub">Kullanıcı deneyimi, bilimsel dayanak ve kayıt/güvenlik gereksinimlerini birlikte kapsar.</p>
+  <div class="grid g2">
+    <div class="card"><span class="badge">H1</span><h3 style="margin-top:8px">Doğal dil ile soru sorma</h3><p>Kullanıcıların tıbbi terim bilmeden, günlük Türkçe ile sağlık soruları yazabilmesi.</p></div>
+    <div class="card"><span class="badge">H2</span><h3 style="margin-top:8px">YZ ile analiz ve yanıt üretimi</h3><p>Sorunun niyetinin değerlendirilip uygun, tutarlı bir yanıt hazırlanması.</p></div>
+    <div class="card"><span class="badge">H3</span><h3 style="margin-top:8px">Sade ve anlaşılır dil</h3><p>Karmaşık tıbbi bilgilerin kullanıcı tarafından kolayca anlaşılacak biçimde sunulması.</p></div>
+    <div class="card"><span class="badge teal">H4</span><h3 style="margin-top:8px">Bilimsel kaynak dayanağı</h3><p>Yanıtların doğrulanmış tıbbi kaynaklarla desteklenmesi ve kaynak bağlantılarının gösterilmesi.</p></div>
+    <div class="card"><span class="badge teal">H5</span><h3 style="margin-top:8px">Soru–cevap geçmişi</h3><p>Önceki soruların veritabanında saklanması ve kullanıcı tarafından tekrar görüntülenebilmesi.</p></div>
+    <div class="card"><span class="badge green">H6</span><h3 style="margin-top:8px">Kullanıcı dostu, erişilebilir arayüz</h3><p>Responsive web tasarım, örnek sorular, açık sağlık uyarısı ve 112 acil yönlendirmesi.</p></div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>3 / 12</strong></span></div>
+</section>
+
+<!-- 4 · SİSTEM AKIŞI -->
+<section class="slide">
+  <span class="kicker">2) SİSTEM NASIL ÇALIŞIR?</span>
+  <h1>Beş adımlı soru–cevap akışı</h1>
+  <p class="sub">İstek doğrulamasından kayıt ve kaynak gösterimine kadar uçtan uca akış.</p>
+  <div class="flow" style="margin-bottom:18px">
+    <div class="step"><b>1</b><strong>Soru sorulur</strong><span>Örn. “Migren nedir, belirtileri nelerdir?”</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>2</b><strong>Backend alır</strong><span>PHP uç noktası CSRF ve uzunluk kontrolü yapar</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>3</b><strong>YZ analiz eder</strong><span>Bilgi tabanından bağlam çekilir / API çağrılır</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>4</b><strong>Yanıt gösterilir</strong><span>Sade dil + kaynaklar + süre + sağlık uyarısı</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>5</b><strong>Kaydedilir</strong><span>MySQL/SQLite’a yazılır; geçmişte görüntülenir</span></div>
+  </div>
+  <div class="grid g4">
+    <div class="card"><h3>Sohbet ekranı</h3><p>Ana etkileşim arayüzü ve örnek soru kartları</p></div>
+    <div class="card"><h3>Soru geçmişi</h3><p>Kayıtlı konuşmalar, temizleme ve tarih/süre bilgisi</p></div>
+    <div class="card"><h3>Kaynak gösterimi</h3><p>Her yanıtta NIH / MedlinePlus / WHO bağlantısı</p></div>
+    <div class="card"><h3>Sağlık uyarısı</h3><p>Tanı/tedavi yok, acil belirtilerde 112 yönlendirmesi</p></div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>4 / 12</strong></span></div>
+</section>
+
+<!-- 5 · TEKNOLOJİ VE GÜVENLİK -->
+<section class="slide">
+  <span class="kicker">3) TEKNOLOJİ YIĞINI</span>
+  <h1>Teknoloji ve güvenlik mimarisi</h1>
+  <p class="sub">Raporun 5. bölümündeki yığın korunmuş; kurulum gerektirmeyen SQLite yedeği ve güvenlik katmanı eklenmiştir.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Kullanılan teknolojiler</h3>
+      <table style="margin-top:8px"><thead><tr><th>Katman</th><th>Teknoloji / Görev</th></tr></thead><tbody>
+        <tr><td><b>Arayüz</b></td><td>HTML5, CSS3, Bootstrap 5 + Icons, JavaScript</td></tr>
+        <tr><td><b>Backend</b></td><td>PHP 8 (PDO, cURL, oturum yönetimi)</td></tr>
+        <tr><td><b>Veritabanı</b></td><td>MySQL (şema hazır) · otomatik SQLite yedeği</td></tr>
+        <tr><td><b>Yapay zekâ</b></td><td>OpenAI uyumlu API (RAG bağlamı) + yerel bilgi tabanı</td></tr>
+        <tr><td><b>Kaynak</b></td><td>16 konulu Türkçe S–C kümesi, 16 doğrulanmış bağlantı</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>Güvenlik ve dayanıklılık</h3>
+      <ul style="padding-left:18px;font-size:13px;line-height:1.75;color:#46587a;margin-top:8px">
+        <li><b>CSRF token</b> doğrulaması tüm POST/DELETE isteklerinde (tokensiz → 419)</li>
+        <li><b>Hazırlanmış SQL</b> (prepared statements) ile SQL enjeksiyon koruması</li>
+        <li><b>textContent</b> ile XSS güvenli istemci render</li>
+        <li><b>password_hash / password_verify</b> ile güvenli hesap saklama</li>
+        <li>Oturum başına <b>hız sınırı</b> ve soru uzunluğu doğrulaması</li>
+        <li>API erişilemezse <b>yerel bilgi tabanına otomatik geçiş</b></li>
+      </ul>
+      <div style="margin-top:12px"><span class="badge green">✓ Çalışır prototip</span> <span class="badge teal">✓ Kurulumsuz ilk açılış</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>5 / 12</strong></span></div>
+</section>
+
+<!-- 6 · VERİ SETİ -->
+<section class="slide">
+  <span class="kicker">2) VERİ SETİ</span>
+  <h1>MedQuAD (Medical Question Answering Dataset)</h1>
+  <p class="sub">Projenin soru–cevap mantığıyla doğrudan örtüşen, NIH kaynaklı referans veri seti.</p>
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="stat"><strong>47.457</strong><span>soru–cevap çifti</span></div>
+    <div class="stat"><strong>12</strong><span>NIH sağlık kaynağı</span></div>
+    <div class="stat"><strong>37</strong><span>farklı soru türü</span></div>
+    <div class="stat"><strong>CC BY 4.0</strong><span>atıf şartlı lisans</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Erişim, lisans ve dil</h3>
+      <ul style="padding-left:18px;line-height:1.6">
+        <li>Depo: <b>github.com/abachaa/MedQuAD</b> (ücretsiz indirilebilir)</li>
+        <li>Lisans: <b>Creative Commons Attribution 4.0</b> — kaynak gösterme zorunlu</li>
+        <li>Dil: <b>İngilizce</b> → ilk prototipte seçili kayıtlar Türkçeye çevrilecek ve <b>tıbbi doğruluk kontrol edilecek</b></li>
+        <li>Not: Bazı MedlinePlus alt kümelerinde telif nedeniyle cevaplar çıkarılmıştır.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Temel etiketler</h3>
+      <table><thead><tr><th>Etiket</th><th>Açıklama</th><th>Örnek</th></tr></thead><tbody>
+        <tr><td>Question</td><td>Kullanıcı sorusu</td><td>What is migraine?</td></tr>
+        <tr><td>Answer</td><td>Kaynak cevap metni</td><td>Migren açıklaması</td></tr>
+        <tr><td>Source</td><td>Bilgi kaynağı</td><td>NIH / MedlinePlus</td></tr>
+        <tr><td>Question Type</td><td>Soru kategorisi</td><td>Treatment</td></tr>
+        <tr><td>Focus / CUI</td><td>Tıbbi odak / UMLS kodu</td><td>Disease</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>6 / 12</strong></span></div>
+</section>
+
+<!-- 7 · YÖNTEM + BASELINE -->
+<section class="slide">
+  <span class="kicker">3) YÖNTEM</span>
+  <h1>Önerilen yöntem ve temel karşılaştırma modeli</h1>
+  <p class="sub">Halüsinasyonu azaltmak ve her yanıtı kaynağa bağlamak için gerçekleştirilmiş üretim (RAG) yaklaşımı.</p>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card" style="border-top:3px solid #0052cc">
+      <span class="badge">ÖNERİLEN YÖNTEM</span>
+      <h3 style="margin-top:8px">RAG + YZ API (bağlam kısıtlı üretim)</h3>
+      <p>Türkçe bilgi tabanından soruyla eşleşen doğrulanmış kayıtlar seçilir; model yalnızca bu bağlamla yanıt üretir, kaynaklar arayüzde listelenir. API yoksa yerel bilgi tabanı devreye girer.</p>
+      <p style="margin-top:8px"><b>Neden?</b> Sağlık alanında serbest üretim halüsinasyon riski taşır; kaynak atfı ve denetlenebilirlik önceliklidir.</p>
+    </div>
+    <div class="card" style="border-top:3px solid #05c5cf">
+      <span class="badge teal">TEMEL MODEL (BASELINE)</span>
+      <h3 style="margin-top:8px">Anahtar kelime / en yakın soru eşleştirme</h3>
+      <p>Soru normalleştirilir; TF-IDF + kosinüs benzerliği (veya basit anahtar kelime puanı) ile veri setindeki en yakın soru bulunur ve hazır cevabı döndürülür. Eşik altında “bilgi yok” yanıtı verilir.</p>
+      <p style="margin-top:8px"><b>Neden?</b> Uygulaması kolay, şeffaf ve tekrarlanabilir; RAG’in doğruluk/kaynak atfı kazanımını ölçmek için referans oluşturur.</p>
+    </div>
+  </div>
+  <table><thead><tr><th>Karşılaştırma ölçütü</th><th>Baseline (eşleştirme)</th><th>RAG + YZ API</th></tr></thead><tbody>
+    <tr><td>Kaynak atfı</td><td>Eşleşen tek kayıt</td><td>İlgili tüm kaynaklar, bağlam içi atıf</td></tr>
+    <tr><td>Soru çeşitliliği</td><td>Sadece veri setindeki ifadeler</td><td>Doğal dilde farklı ifadeleri anlayabilir</td></tr>
+    <tr><td>Halüsinasyon riski</td><td>Çok düşük (hazır cevap)</td><td>Bağlamla sınırlandırılmış, düşük</td></tr>
+    <tr><td>Türkçe uyarlama</td><td>Çeviri kümesine bağlı</td><td>Çeviri + sadeleştirme yeteneği</td></tr>
+  </tbody></table>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>7 / 12</strong></span></div>
+</section>
+
+<!-- 8 · PROTOTİP EKRANLARI -->
+<section class="slide">
+  <span class="kicker">4) ÇALIŞAN PROTOTİP</span>
+  <h1>Geliştirilen arayüz ve ekranlar</h1>
+  <p class="sub">Kurumsal mavi/turkuaz tema, gerçek ekran görüntüleriyle dört ana işlev.</p>
+  <div class="grid g2" style="gap:12px">
+    <div class="shot"><img src="images/sohbet.png" alt="Sohbet"><small>1 · Sohbet: gradyan arka plan, örnek sorular, kaynak atıfı, geçmiş</small></div>
+    <div class="shot"><img src="images/bilgi-bankasi.png" alt="Bilgi Bankası"><small>2 · Bilgi Bankası: kategori filtresi, arama, kaynak bağlantıları</small></div>
+    <div class="shot"><img src="images/panel.png" alt="İstatistik Paneli"><small>3 · İstatistik Paneli: soru sayısı, yanıt süresi, mod dağılımı</small></div>
+    <div class="shot"><img src="images/degerlendirme.png" alt="Değerlendirme"><small>4 · Değerlendirme: 1–5 puanlık ölçütler ve kalite skoru</small></div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>8 / 12</strong></span></div>
+</section>
+
+<!-- 9 · KULLANIM SENARYOSU -->
+<section class="slide">
+  <span class="kicker">4) ÖRNEK KULLANIM SENARYOSU</span>
+  <h1>Sorudan güvenilir yanıta: “Migren nedir?”</h1>
+  <p class="sub">Prototipte doğrulanan uçtan uca davranış.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Kullanıcı girdisi</h3>
+      <div class="quote" style="color:#fff;background:linear-gradient(135deg,#0052cc,#067b9e);border:0;margin-top:8px">“Migren nedir ve belirtileri nelerdir?”</div>
+      <h3 style="margin-top:16px">Sistem çıktısı</h3>
+      <p>Migrenin tekrarlayan baş ağrısı ataklarıyla karakterize nörolojik bir rahatsızlık olduğu; <b>şiddetli baş ağrısı, bulantı, ışığa ve sese duyarlılık</b> gibi belirtilerin sade bir dille açıklanması.</p>
+      <div style="margin-top:12px"><span class="badge teal">Kaynak: MedlinePlus (NIH) – Migraine</span> <span class="badge">Yerel Bilgi Tabanı</span> <span class="badge green">~1 ms</span></div>
+    </div>
+    <div class="card">
+      <h3>Güvenlik ve sınır davranışları</h3>
+      <ul style="padding-left:18px;line-height:1.7">
+        <li><b>Her yanıtta uyarı:</b> “Bu bilgiler genel bilgilendirme amaçlıdır. Tanı ve tedavi için sağlık uzmanına başvurulmalıdır.”</li>
+        <li><b>Acil durum algılama:</b> “Kalp krizi / nefes alamıyor” gibi ifadelerde yanıtın başına <b>112 acil uyarısı</b> eklenir.</li>
+        <li><b>Bilgi tabanı dışı soru:</b> Uydurma kaynak üretmez; “doğrulanmış kaynak bulamadım, uzmana danışın” der.</li>
+        <li><b>Giriş/kayıt:</b> Hesap oluşturma, oturum ve kullanıcıya özel geçmiş.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>9 / 12</strong></span></div>
+</section>
+
+<!-- 10 · DEĞERLENDİRME -->
+<section class="slide">
+  <span class="kicker">4) DEĞERLENDİRME PLANI</span>
+  <h1>Metrikler, veri bölme ve test tasarımı</h1>
+  <p class="sub">Raporun 11. bölümüyle uyumlu; nitel puanlama (1–5) + nicel yanıt süresi.</p>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card">
+      <h3>Beş ölçüt</h3>
+      <table><thead><tr><th>Ölçüt</th><th>Ne ölçer?</th><th>Birim</th></tr></thead><tbody>
+        <tr><td>Yanıt doğruluğu</td><td>Tıbbi kaynaklarla uyum</td><td>1–5</td></tr>
+        <tr><td>İlgililik</td><td>Soruyu karşılama düzeyi</td><td>1–5</td></tr>
+        <tr><td>Anlaşılabilirlik</td><td>Sade ve açık anlatım</td><td>1–5</td></tr>
+        <tr><td>Kaynak güvenilirliği</td><td>Atıf ve otorite düzeyi</td><td>1–5</td></tr>
+        <tr><td>Yanıt süresi</td><td>Üretim için harcanan zaman</td><td>saniye</td></tr>
+      </tbody></table>
+      <p style="margin-top:8px"><span class="badge">İlk 4 ölçüt eşit ağırlıklı → 100’lük kalite puanı</span></p>
+    </div>
+    <div class="card">
+      <h3>Veri bölme (%70 / %15 / %15)</h3>
+      <div class="bar-row"><div><span>Eğitim / Bilgi tabanı</span><strong>33.219 · %70</strong></div><div class="track"><div class="fill" style="width:70%"></div></div></div>
+      <div class="bar-row"><div><span>Doğrulama (istem iyileştirme)</span><strong>7.119 · %15</strong></div><div class="track"><div class="fill" style="width:15%"></div></div></div>
+      <div class="bar-row"><div><span>Test (görülmemiş sorular)</span><strong>7.119 · %15</strong></div><div class="track"><div class="fill" style="width:15%"></div></div></div>
+      <p style="margin-top:10px"><b>100 soruluk test grubu:</b> Hastalıklar 25 · Belirtiler 25 · Tedavi/korunma 25 · Genel sağlık 25</p>
+      <p style="margin-top:6px">Örnek tablo: 5/5, 5/5, 4/5, 5/5, 2 sn → <b>95/100</b> <span class="badge warn">örnek puan, gerçek sonuç değil</span></p>
+    </div>
+  </div>
+  <div class="card" style="border-left:4px solid #05c5cf">
+    <h3>Değerlendirme yöntemi</h3>
+    <p>Kaynak karşılaştırması + mümkünse sağlık uzmanı incelemesi. Prototipte bu planı destekleyen <b>Değerlendirme</b> ekranı ve <code>php evaluation/run_eval.php</code> otomatik ön tarama betiği yer alır.</p>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>10 / 12</strong></span></div>
+</section>
+
+<!-- 11 · İLK BULGU -->
+<section class="slide">
+  <span class="kicker">5) İLK BULGU</span>
+  <h1>Prototip üzerindeki ilk inceleme ve test sonuçları</h1>
+  <p class="sub">Ön çalışma kapsamında 16 konulu örnek bilgi tabanı ve arayüz doğrulanmıştır.</p>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="stat"><strong>16</strong><span>Türkçe bilgi kaydı</span></div>
+    <div class="stat"><strong>16</strong><span>kaynak bağlantısı</span></div>
+    <div class="stat"><strong>24</strong><span>ön tarama sorusu</span></div>
+    <div class="stat"><strong>~90,9</strong><span>örnek ön puan / 100</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Doğrulanan davranışlar</h3>
+      <ul style="padding-left:18px;line-height:1.7">
+        <li><b>4 sayfa + CSS/JS/API</b> sunucu testleri: HTTP 200</li>
+        <li>CSRF tokensiz istek: <b>419</b>, tokenli sohbet: <b>200</b> (doğru kaynakla)</li>
+        <li>Acil ifade testi → <b>112 uyarısı</b> yanıt başına eklendi</li>
+        <li>Bilgi tabanı dışı 4 soru → <b>uydurma kaynak üretmeden</b> güvenli geri çekilme</li>
+        <li>Değerlendirme puanı kaydı → <b>201</b>, veritabanında özet hesabı</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ön bulguların yorumu</h3>
+      <p>Yerel bağlamla destekli yanıtlar kaynak isabeti ve anlaşılabilirlik açısından güçlü; <b>cevap süresi ~1 ms</b> (yerel mod). Bilgi tabanı dışı sorularda doğru şekilde geri çekilme, güvenlik açısından olumlu.</p>
+      <p style="margin-top:8px"><b>Dikkat:</b> 24 soruluk otomatik ön tarama sezgiseldir; akademik sonuç için 100 soruluk <b>uzman/kaynak karşılaştırması</b> gereklidir.</p>
+    </div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>11 / 12</strong></span></div>
+</section>
+
+<!-- 12 · KAYNAKLAR VE SONRAKİ ADIMLAR -->
+<section class="slide">
+  <span class="kicker">5) KAYNAKLAR VE SONRAKİ ADIMLAR</span>
+  <h1>Referanslar, sınırlılıklar ve yol haritası</h1>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Kaynaklar</h3>
+      <p class="ref"><strong>1.</strong> Abacha, A. B. &amp; Das, D. (2019). <i>MedQuAD: A Dataset for Medical Question Answering</i>. GitHub: <b>github.com/abachaa/MedQuAD</b> (CC BY 4.0).</p>
+      <p class="ref"><strong>2.</strong> Lewis, P. et al. (2020). <i>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</i>. NeurIPS.</p>
+      <p class="ref"><strong>3.</strong> MedlinePlus, National Institutes of Health (NIH). <i>Health Topics</i>. <b>medlineplus.gov</b> (migren, grip, tansiyon, ateş vb.).</p>
+      <p class="ref"><strong>4.</strong> World Health Organization (2020). <i>WHO Guidelines on Physical Activity and Sedentary Behaviour</i>.</p>
+      <p class="ref"><strong>5.</strong> Lee, J. D. &amp; See, K. A. (2004). <i>Trust in Automation: Designing for Appropriate Reliance</i>. Human Factors.</p>
+    </div>
+    <div class="card">
+      <h3>Sınırlılıklar ve dönem sonu planı</h3>
+      <ul style="padding-left:18px;line-height:1.7">
+        <li><b>Dil:</b> MedQuAD İngilizce; Türkçe çeviri ve <b>tıbbi uzman doğrulaması</b> yapılacak.</li>
+        <li><b>Değerlendirme:</b> 100 soru üzerinde kaynak karşılaştırması ve uzman puanlaması (1–5).</li>
+        <li><b>Baseline karşılaştırması:</b> TF-IDF en yakın soru modeli ile RAG yanıtlarının istatistiksel karşılaştırması.</li>
+        <li><b>Gizlilik:</b> KVKK / kişisel sağlık verisi aydınlatma metni ve oturum güvenliğinin güçlendirilmesi.</li>
+        <li><b>Genişletme:</b> Gerçek YZ API anahtarıyla canlı RAG testi, MedQuAD alt kümesinin Türkçe indekslenmesi.</li>
+      </ul>
+      <div class="quote" style="margin-top:14px;color:#041f49;background:#f0fbff;border-color:#cde5f3">
+        <b>Sonuç:</b> Kaynak atfı, sade dil ve güvenlik uyarılarıyla desteklenen HealthAI prototipi, ön rapor hedeflerini karşılayan çalışır bir temel oluşturuyor.
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>HealthAI - BM523 Ön Rapor Sunumu</span><span><strong>12 / 12</strong></span></div>
+</section>
+
+</body>
+</html>

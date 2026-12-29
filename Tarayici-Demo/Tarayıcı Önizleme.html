@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthAI - Tarayıcı Demosu (PHP Gerektirmez)</title>
+  <meta name="description" content="HealthAI sağlık soru-cevap asistanı tarayıcı demosu. PHP veya kurulum gerektirmez.">
+  <link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="container">
+    <span>Genel Bilgilendirme · Kaynak: NIH / MedlinePlus · Tanı ve tedavi vermez</span>
+    <a href="tel:112">Acil: 112</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="#" data-view="chat"><span class="brand-mark">H+</span> HealthAI <span class="brand-badge">DEMO</span></a>
+    <div class="nav-links" id="navLinks">
+      <button type="button" data-view="chat" class="active">Sohbet</button>
+      <button type="button" data-view="kb">Bilgi Bankası</button>
+      <button type="button" data-view="stats">İstatistik</button>
+      <button type="button" data-view="eval">Değerlendirme</button>
+    </div>
+    <button type="button" class="btn sm" id="newQuestionBtn">+ Yeni Soru</button>
+  </div>
+</nav>
+
+<div class="campaign" id="campaignBar">
+  <div class="container">
+    <span><strong>DUYURU</strong> Bu sürüm PHP gerektirmez — dosyayı çift tıklayıp doğrudan tarayıcıda açabilirsiniz.</span>
+    <button type="button" id="campaignClose" aria-label="Kapat">✕</button>
+  </div>
+</div>
+<div class="demo-note">
+  <div class="container">ℹ️ <b>PHP / veritabanı / kurulum gerekmez.</b> Bu sayfa tek başına çalışır. Geçmiş ve değerlendirme puanları yalnızca bu tarayıcıda (localStorage) saklanır. Tam sürüm (PHP + veritabanı) için ana klasördeki <code>BASLAT.bat</code> kullanılabilir.</div>
+</div>
+
+<div id="viewContainer"></div>
+
+<footer class="footer">
+  <div class="container row">
+    <div>
+      <div class="footer-brand"><span class="brand-mark">H+</span> <b>HealthAI</b></div>
+      <p>Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı · BM523 Ön Rapor Prototipi. Doktor değildir; tanı ve tedavi önermez.</p>
+    </div>
+    <div>
+      <h4>Bağlantılar</h4>
+      <a href="#" data-view="chat">Sohbet</a><br>
+      <a href="#" data-view="kb">Bilgi Bankası</a><br>
+      <a href="#" data-view="stats">İstatistik</a><br>
+      <a href="#" data-view="eval">Değerlendirme</a>
+    </div>
+    <div>
+      <h4>Kaynak</h4>
+      <p>Örnek bilgi tabanı NIH / MedlinePlus kamu kaynaklarından genel bilgilendirme amaçlı derlenmiştir. Akademik kullanımda MedQuAD (CC BY 4.0) ile doğrulanmalıdır.</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 HealthAI · BM523 Yapay Zekâ</div>
+</footer>
+
+<a href="tel:112" class="float112" title="Acil durum: 112'yi ara" aria-label="Acil 112">112</a>
+<div class="toast hidden" id="toast"></div>
+
+<script src="assets/knowledge_base.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

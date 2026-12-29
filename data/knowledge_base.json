@@ -1,0 +1,130 @@
+[
+  {
+    "id": "migren",
+    "category": "Hastalıklar",
+    "question": "Migren nedir ve belirtileri nelerdir?",
+    "keywords": ["migren", "migraine", "baş ağrısı atak", "aura"],
+    "answer": "Migren, genellikle tekrarlayan baş ağrısı ataklarıyla karakterize nörolojik bir rahatsızlıktır. Yaygın belirtileri arasında şiddetli veya zonklayıcı baş ağrısı, bulantı, ışığa ve sese duyarlılık yer alır. Bazı kişilerde ataktan önce aura adı verilen geçici görme veya duyu değişiklikleri görülebilir. Atakların sıklığı ve süresi kişiden kişiye değişir; sık veya şiddetli ataklarda bir sağlık uzmanına değerlendirilme için başvurulması önerilir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Migraine", "url": "https://medlineplus.gov/migraine.html"}]
+  },
+  {
+    "id": "grip",
+    "category": "Hastalıklar",
+    "question": "Grip belirtileri nelerdir?",
+    "keywords": ["grip", "influenza", "mevsimsel grip", "halsizlik", "kas ağrısı", "korunma", "önleme", "aşı"],
+    "answer": "Grip (influenza), solunum yollarını etkileyen bulaşıcı bir viral enfeksiyondur. Belirtileri genellikle aniden başlar; ateş, titreme, kas ve eklem ağrıları, yorgunluk, baş ağrısı, kuru öksürük ve boğaz ağrısı en sık görülen bulgulardır. Soğuk algınlığına göre daha şiddetli ve ani başlangıçlı olabilir. Korunmada ellerin sık yıkanması, kalabalık ortamlardan kaçınma ve risk grupları için mevsimsel grip aşısı gibi önlemler önemlidir; aşı uygunluğu bir sağlık uzmanıyla değerlendirilmelidir. Yüksek riskli gruplarda ve şiddetli solunum sıkıntısı durumunda sağlık kuruluşuna başvurmak önemlidir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Influenza", "url": "https://medlineplus.gov/influenza.html"}]
+  },
+  {
+    "id": "tansiyon",
+    "category": "Genel sağlık bilgileri",
+    "question": "Tansiyon nedir?",
+    "keywords": ["tansiyon", "kan basıncı", "hipertansiyon", "yüksek tansiyon", "blood pressure"],
+    "answer": "Kan basıncı (tansiyon), kanın damar duvarlarına uyguladığı kuvvettir. İki sayıyla ifade edilir: büyük sayı kalp kasıldığındaki (sistolik), küçük sayı kalp dinlendiğindeki (diyastolik) basıncı gösterir. Yüksek kan basıncı genellikle uzun süre belirti vermediği için düzenli ölçüm önem taşır. Ölçüm sonuçlarının değerlendirilmesi ve gerekli önlemlerin belirlenmesi için bir sağlık uzmanına danışılmalıdır.",
+    "sources": [{"title": "MedlinePlus (NIH) – High Blood Pressure", "url": "https://medlineplus.gov/hightension.html"}]
+  },
+  {
+    "id": "ates",
+    "category": "Belirtiler",
+    "question": "Ateş nedir, ne zaman endişelenmeliyim?",
+    "keywords": ["ateş", "yüksek ateş", "fever", "titreme"],
+    "answer": "Ateş, vücut sıcaklığının normal aralığın üzerine çıkmasıdır ve genellikle enfeksiyona karşı bağışıklık yanıtının bir parçasıdır. Yetişkinlerde yüksek veya uzun süreli ateşe nefes darlığı, şiddetli baş ağrısı, bilinç değişikliği ya da sıvı kaybı gibi belirtiler eşlik ediyorsa sağlık uzmanına başvurulmalıdır. Bebek ve küçük çocuklarda ateş değerlendirmesi daha dikkatli yapılmalıdır.",
+    "sources": [{"title": "MedlinePlus (NIH) – Fever", "url": "https://medlineplus.gov/fever.html"}]
+  },
+  {
+    "id": "bas_agrisi",
+    "category": "Belirtiler",
+    "question": "Baş ağrısı türleri nelerdir?",
+    "keywords": ["baş ağrısı", "headache", "gerilim tipi", "sinüzit"],
+    "answer": "Baş ağrıları gerilim tipi baş ağrısı, migren, sinüzit kaynaklı ağrı ve küme baş ağrısı gibi farklı biçimlerde görülebilir. Gerilim tipi genellikle iki taraflı, baskı veya sıkışma hissi şeklinde tarif edilir. Ani ve çok şiddetli başlayan ('en şiddetli baş ağrım' gibi) ya da nörolojik belirtiyle birlikte görülen baş ağrıları acil değerlendirme gerektirir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Headache", "url": "https://medlineplus.gov/headache.html"}]
+  },
+  {
+    "id": "soguk_algınlığı",
+    "category": "Hastalıklar",
+    "question": "Soğuk algınlığı ile grip arasındaki fark nedir?",
+    "keywords": ["soğuk algınlığı", "nezle", "common cold", "burun akıntısı"],
+    "answer": "Soğuk algınlığı genellikle daha hafif ve yavaş gelişir; burun akıntısı, tıkanıklık, hapşırık ve hafif boğaz ağrısı öne çıkar. Grip ise çoğunlukla ani başlayan yüksek ateş, kas ağrıları ve belirgin halsizlikle seyreder. Her ikisi de virüs kaynaklıdır ve çoğu zaman destekleyici bakımla iyileşir; semptomlar uzun sürerse veya kötüleşirse uzman görüşü alınmalıdır.",
+    "sources": [{"title": "MedlinePlus (NIH) – Common Cold", "url": "https://medlineplus.gov/cold.html"}]
+  },
+  {
+    "id": "alerji",
+    "category": "Hastalıklar",
+    "question": "Alerji belirtileri nelerdir?",
+    "keywords": ["alerji", "allergy", "polen", "kaşıntı", "kurdeşen", "anafilaksi"],
+    "answer": "Alerji, bağışıklık sisteminin genellikle zararsız bir maddeye (polen, toz, bazı gıdalar vb.) aşırı tepki vermesidir. Belirtiler hapşırık, burun ve göz kaşıntısı, döküntü veya kurdeşen şeklinde olabilir. Nefes darlığı, boğazda şişlik, tansiyon düşüşü veya bayılma gibi bulgular anafilaksi işareti olabilir ve acil müdahale gerektirir (112).",
+    "sources": [{"title": "MedlinePlus (NIH) – Allergies", "url": "https://medlineplus.gov/allergies.html"}]
+  },
+  {
+    "id": "sekerli_diabet",
+    "category": "Hastalıklar",
+    "question": "Diyabet nedir?",
+    "keywords": ["diyabet", "şeker hastalığı", "diabetes", "kan şekeri", "insülin"],
+    "answer": "Diyabet, kan şekeri (glukoz) düzeyinin düzenlenmesinde bozulma ile karakterize kronik bir metabolik durumdur. Tip 1'de insülin üretimi yetersizdir; Tip 2'de ise hücrelerin insüline yanıtı azalır. Sık idrara çıkma, susuzluk hissi, yorgunluk ve bulanık görme erken belirtiler arasında sayılabilir. Tanı ve takip için kan testleri ve hekim değerlendirmesi gereklidir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Diabetes", "url": "https://medlineplus.gov/diabetes.html"}]
+  },
+  {
+    "id": "astim",
+    "category": "Hastalıklar",
+    "question": "Astım nedir, belirtileri nelerdir?",
+    "keywords": ["astım", "asthma", "hırıltı", "nefes darlığı", "solunum"],
+    "answer": "Astım, solunum yollarının daralması ve iltihaplanmasıyla ortaya çıkan kronik bir solunum hastalığıdır. Hırıltılı solunum, öksürük, göğüs sıkışması ve nefes darlığı en yaygın belirtilerdir; gece veya sabah saatlerinde artabilir. Şiddetli nefes darlığı, konuşmakta zorlanma veya dudaklarda morarma acil durum kabul edilir (112).",
+    "sources": [{"title": "MedlinePlus (NIH) – Asthma", "url": "https://medlineplus.gov/asthma.html"}]
+  },
+  {
+    "id": "uyku",
+    "category": "Genel sağlık bilgileri",
+    "question": "Uyku düzeni neden önemlidir?",
+    "keywords": ["uyku", "uykusuzluk", "insomnia", "uyku düzeni", "yorgunluk"],
+    "answer": "Düzenli ve yeterli uyku; dikkat, hafıza, ruh hâli, bağışıklık ve metabolik sağlık için önemlidir. Yetişkinler için genel öneri gecede 7–9 saat uykudur. Düzenli yatma-kalkma saati, kafein ve ekran kullanımının sınırlandırılması uyku hijyenine yardımcı olur. Uyku sorunları üç aydan uzun sürüyorsa veya gündüz işlevselliği belirgin biçimde etkiliyorsa uzman değerlendirmesi önerilir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Sleep Disorders", "url": "https://medlineplus.gov/sleepdisorders.html"}]
+  },
+  {
+    "id": "mide",
+    "category": "Belirtiler",
+    "question": "Mide ağrısı ve hazımsızlık hakkında genel bilgi",
+    "keywords": ["mide ağrısı", "hazımsızlık", "karın ağrısı", "mide bulantısı", "reflü"],
+    "answer": "Mide ve karın bölgesindeki rahatsızlıklar; hazımsızlık, reflü, enfeksiyon veya farklı sindirim sorunlarından kaynaklanabilir. Ağrının yeri, süresi ve eşlik eden belirtiler (bulantı, kusma, ateş, kanama) değerlendirme için önemlidir. Şiddetli ve ani karın ağrısı, kanlı kusma veya siyah dışkı gibi bulgular acil sağlık hizmeti gerektirir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Digestive Health", "url": "https://medlineplus.gov/digestivehealth.html"}]
+  },
+  {
+    "id": "vitamin_d",
+    "category": "Genel sağlık bilgileri",
+    "question": "D vitamini neden önemlidir?",
+    "keywords": ["vitamin d", "d vitamini", "kemik sağlığı", "vitamin"],
+    "answer": "D vitamini, kalsiyum ve fosfor emilimini destekleyerek kemik ve diş sağlığında rol oynar; kas fonksiyonu ve bağışıklıkla da ilişkilidir. Güneş ışığı, bazı besinler ve takviyeler kaynaklarıdır. Takviye ihtiyacı ve doz bireysel olarak değiştiğinden, kan düzeyi ölçümü ve hekim önerisi olmadan yüksek doz kullanılmamalıdır.",
+    "sources": [{"title": "MedlinePlus (NIH) – Vitamins", "url": "https://medlineplus.gov/vitamins.html"}]
+  },
+  {
+    "id": "kalp_krizi",
+    "category": "Acil uyarı",
+    "question": "Kalp krizi belirtileri nelerdir?",
+    "keywords": ["kalp krizi", "göğüs ağrısı", "heart attack", "bayılma", "nefes alamıyor", "acil"],
+    "answer": "Kalp krizinde göğüs ortasında baskı veya sıkışma hissi, sol kol, çene, boyun veya sırt yayılımı, terleme, bulantı ve nefes darlığı görülebilir; herkes aynı belirtileri göstermez. Bu tür şüpheli belirtilerde zaman kritiktir: derhal 112’yi arayın, kendi kendinize araç kullanarak hastaneye gitmeyin. Aşağıdaki asistan yanıtı yalnızca genel bilgilendirme içindir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Heart Attack", "url": "https://medlineplus.gov/heartattack.html"}]
+  },
+  {
+    "id": "hareket",
+    "category": "Genel sağlık bilgileri",
+    "question": "Düzenli fiziksel aktivitenin faydaları nelerdir?",
+    "keywords": ["egzersiz", "spor", "fiziksel aktivite", "yürüyüş", "obezite"],
+    "answer": "Düzenli fiziksel aktivite; kalp-damar sağlığı, kas ve kemik gücü, kan şekeri dengesi, ruh hâli ve uyku kalitesine katkı sağlar. Dünya Sağlık Örgütü yetişkinler için haftada en az 150 dakika orta şiddetli aktivite önermektedir. Mevcut hastalığı veya hareket kısıtlılığı olan kişiler başlamadan önce sağlık uzmanına danışmalıdır.",
+    "sources": [{"title": "WHO – Physical Activity Fact Sheet", "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"}]
+  },
+  {
+    "id": "asilar",
+    "category": "Tedavi ve korunma",
+    "question": "Aşılar neden önemlidir?",
+    "keywords": ["aşı", "vaccine", "bağışıklama", "grip aşısı", "korunma"],
+    "answer": "Aşılar, bağışıklık sistemini belirli enfeksiyonlara karşı hazırlayarak hastalık ve ağır seyir riskini azaltmaya yardımcı olur. Grip gibi mevsimsel hastalıklarda risk grupları için yıllık aşı önerilebilir. Hangi aşıların uygun olduğu yaş, sağlık durumu ve ulusal aşı takvimi dikkate alınarak bir sağlık uzmanıyla belirlenmelidir.",
+    "sources": [{"title": "MedlinePlus (NIH) – Immunization", "url": "https://medlineplus.gov/immunization.html"}]
+  },
+  {
+    "id": "anemi",
+    "category": "Hastalıklar",
+    "question": "Anemi (kansızlık) nedir?",
+    "keywords": ["anemi", "kansızlık", "demir eksikliği", "hemoglobin"],
+    "answer": "Anemi, kırmızı kan hücremesi veya hemoglobin düzeyinin beklenenin altında olması durumudur. Yorgunluk, halsizlik, solukluk, baş dönmesi ve nefes darlığı gibi belirtilerle kendini gösterebilir. Nedeni demir eksikliğinden kronik hastalıklara kadar değiştiğinden, kan testi ve hekim değerlendirmesiyle araştırılması gerekir; kendi başına demir takviyesi kullanılmamalıdır.",
+    "sources": [{"title": "MedlinePlus (NIH) – Anemia", "url": "https://medlineplus.gov/anemia.html"}]
+  }
+]

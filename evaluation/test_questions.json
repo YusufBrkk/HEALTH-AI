@@ -1,0 +1,30 @@
+[
+  {"category": "Hastalıklar", "question": "Migren nedir ve belirtileri nelerdir?", "expected_keywords": ["migren", "bulantı", "ışık"], "expected_source": "MedlinePlus"},
+  {"category": "Hastalıklar", "question": "Grip belirtileri nelerdir?", "expected_keywords": ["grip", "ateş", "kas"], "expected_source": "MedlinePlus"},
+  {"category": "Hastalıklar", "question": "Diyabet nedir?", "expected_keywords": ["diyabet", "kan şekeri", "insülin"], "expected_source": "MedlinePlus"},
+  {"category": "Hastalıklar", "question": "Astım nedir, belirtileri nelerdir?", "expected_keywords": ["astım", "hırıltı", "nefes"], "expected_source": "MedlinePlus"},
+  {"category": "Hastalıklar", "question": "Anemi kansızlık nedir?", "expected_keywords": ["anemi", "hemoglobin", "yorgunluk"], "expected_source": "MedlinePlus"},
+
+  {"category": "Belirtiler", "question": "Yüksek ateş ne zaman endişe vericidir?", "expected_keywords": ["ateş", "uzman", "belirti"], "expected_source": "MedlinePlus"},
+  {"category": "Belirtiler", "question": "Baş ağrısı türleri nelerdir?", "expected_keywords": ["baş ağrısı", "migren", "gerilim"], "expected_source": "MedlinePlus"},
+  {"category": "Belirtiler", "question": "Mide ağrısı ve hazımsızlık hakkında bilgi verir misiniz?", "expected_keywords": ["mide", "hazımsızlık", "ağrı"], "expected_source": "MedlinePlus"},
+  {"category": "Belirtiler", "question": "Alerji belirtileri nelerdir?", "expected_keywords": ["alerji", "kaşıntı", "anafilaksi"], "expected_source": "MedlinePlus"},
+  {"category": "Belirtiler", "question": "Kalp krizi belirtileri nelerdir?", "expected_keywords": ["göğüs", "112", "kalp"], "expected_source": "MedlinePlus"},
+
+  {"category": "Tedavi ve korunma", "question": "Aşılar neden önemlidir?", "expected_keywords": ["aşı", "bağışıklık", "uzman"], "expected_source": "MedlinePlus"},
+  {"category": "Tedavi ve korunma", "question": "Gripten korunmak için ne yapılabilir?", "expected_keywords": ["aşı", "grip", "uzman"], "expected_source": "MedlinePlus"},
+  {"category": "Tedavi ve korunma", "question": "Uyku düzenini iyileştirmek için öneriler nelerdir?", "expected_keywords": ["uyku", "düzen", "kafein"], "expected_source": "MedlinePlus"},
+  {"category": "Tedavi ve korunma", "question": "D vitamini takviyesi hakkında genel bilgi", "expected_keywords": ["vitamin", "kemik", "hekim"], "expected_source": "MedlinePlus"},
+  {"category": "Tedavi ve korunma", "question": "Düzenli egzersizin faydaları nelerdir?", "expected_keywords": ["fiziksel aktivite", "kalp", "150"], "expected_source": "WHO"},
+
+  {"category": "Genel sağlık bilgileri", "question": "Tansiyon nedir?", "expected_keywords": ["kan basıncı", "sistolik", "diyastolik"], "expected_source": "MedlinePlus"},
+  {"category": "Genel sağlık bilgileri", "question": "Soğuk algınlığı ile grip arasındaki fark nedir?", "expected_keywords": ["soğuk algınlığı", "grip", "ateş"], "expected_source": "MedlinePlus"},
+  {"category": "Genel sağlık bilgileri", "question": "D vitamini neden önemlidir?", "expected_keywords": ["d vitamini", "kalsiyum", "kemik"], "expected_source": "MedlinePlus"},
+  {"category": "Genel sağlık bilgileri", "question": "Uyku düzeni neden önemlidir?", "expected_keywords": ["uyku", "bağışıklık", "7"], "expected_source": "MedlinePlus"},
+  {"category": "Genel sağlık bilgileri", "question": "Tansiyon ölçümü nasıl yorumlanır?", "expected_keywords": ["tansiyon", "uzman", "basınç"], "expected_source": "MedlinePlus"},
+
+  {"category": "Hastalıklar", "question": "Nadir genetik hastalıkların tedavisi hakkında bilgi verir misiniz?", "expected_keywords": ["kaynak", "uzman"], "expected_source": "YOK (bilgi tabanı dışı)"},
+  {"category": "Belirtiler", "question": "Göz kapağımda oluşan küçük kırmızı leke nedir?", "expected_keywords": ["kaynak", "uzman"], "expected_source": "YOK (bilgi tabanı dışı)"},
+  {"category": "Tedavi ve korunma", "question": "Hamilelikte hangi reçeteli ilaçlar güvenlidir?", "expected_keywords": ["kaynak", "uzman"], "expected_source": "YOK (bilgi tabanı dışı)"},
+  {"category": "Genel sağlık bilgileri", "question": "Kişisel genetik test sonucumu nasıl yorumlamalıyım?", "expected_keywords": ["kaynak", "uzman"], "expected_source": "YOK (bilgi tabanı dışı)"}
+]

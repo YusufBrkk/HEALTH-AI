@@ -1,0 +1,22 @@
+﻿# Yerel veritabani / calisma verileri
+/data/healthai.sqlite
+/data/*.sqlite
+/data/*.db
+
+# Ortam ve gizli ayarlar
+.env
+.env.*
+!.env.example
+
+# PHP calistirilabilir (buyuk binary)
+/php/
+
+# Log / gecici
+*.log
+*.tmp
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
