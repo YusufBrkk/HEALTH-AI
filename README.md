@@ -1,76 +1,130 @@
-﻿# HealthAI â€“ Yapay ZekÃ¢ Destekli SaÄŸlÄ±k Soruâ€“Cevap AsistanÄ± (GeliÅŸmiÅŸ Prototip)
+﻿# HealthAI — Yapay Zekâ Destekli Sağlık Soru–Cevap Asistanı
 
-BM523 Ã¶n raporundaki **"Yapay ZekÃ¢ Destekli SaÄŸlÄ±k Soruâ€“Cevap AsistanÄ±"** projesi iÃ§in Ã§alÄ±ÅŸÄ±r durumda web uygulamasÄ±.
-Rapordaki teknoloji yÄ±ÄŸÄ±nÄ±na uygun: **HTML / CSS (+Bootstrap 5 + Bootstrap Icons) Â· JavaScript Â· PHP Â· MySQL Â· YZ API**.
+BM523 dersi kapsamında geliştirilen, web tabanlı bir sağlık soru–cevap asistanı prototipidir.
 
-> **TasarÄ±m altyapÄ±sÄ±:** `public/assets/css/style.css` ve `public/assets/css/prusa.css` dosyalarÄ± `Hosting-Satis-Yonetim-Tamamlanmis` projesinden kopyalanmÄ±ÅŸtÄ±r; kurumsal mavi/turkuaz gradyan, dot-grid arka plan, radyal Ä±ÅŸÄ±k/halo dokusu, cam panel, hero-panel, stats-bar, tablo, sidebar ve footer bileÅŸenleri HealthAI'ye uyarlanmÄ±ÅŸtÄ±r (`public/assets/healthai.css`, `public/assets/js/theme.js`).
-> CSRF korumasÄ±, toast bildirimleri, duyuru Ã§ubuÄŸu, yukarÄ± Ã§Ä±k, ÅŸifre gÃ¼cÃ¼/gÃ¶sterimi ve flash mesajlarÄ± da aynÄ± projedeki yaklaÅŸÄ±mdan uyarlanmÄ±ÅŸtÄ±r.
+> **Önemli:** Bu proje bir eğitim prototipidir. Tıbbi tanı, tedavi veya ilaç önerisi vermez. Her yanıtta bilgilendirme uyarısı gösterilir; acil belirti içeren mesajlarda 112 yönlendirmesi öne çıkar.
 
-> **Ã–nemli:** Bu bir eÄŸitim prototipidir; tÄ±bbi tavsiye, tanÄ± veya tedavi vermez. Her yanÄ±ta saÄŸlÄ±k uyarÄ±sÄ± eklenir; acil durum ifadelerinde 112 yÃ¶nlendirmesi gÃ¶sterilir.
+## Özellikler
 
-> ğŸ“˜ **Ä°lk defa aÃ§acak kiÅŸi iÃ§in:** [KURULUM_VE_ILK_ACILIS.md](KURULUM_VE_ILK_ACILIS.md) (adÄ±m adÄ±m kurulum, `BASLAT.bat`, sorun giderme ve gÃ¶nderme kontrol listesi).
-> ğŸ“Š **Sunum:** [HealthAI_BM523_Sunum.pdf](HealthAI_BM523_Sunum.pdf) (12 slayt); dÃ¼zenlenebilir kaynak: `sunum/slides.html` + `sunum/images/`.
+- Doğal dilde sağlık sorusu sorma (sohbet arayüzü)
+- Yerel Türkçe bilgi tabanından yanıt üretme (`data/knowledge_base.json`)
+- Yanıtlarda kaynak bağlantısı, mod etiketi ve yanıt süresi gösterimi
+- Bilgi bankası (kategori/arama)
+- İstatistik paneli (soru sayısı, ortalama süre, mod dağılımı)
+- Akademik değerlendirme ekranı (Doğruluk / İlgililik / Anlaşılabilirlik / Kaynak güvenilirliği, 1–5)
+- Acil durum ifadesi algılandığında 112 uyarısı
+- İsteğe bağlı OpenAI uyumlu API bağlama (RAG bağlamı ile)
+- İsteğe bağlı MySQL; varsayılan olarak SQLite
 
-## HÄ±zlÄ± baÅŸlatma (kurulum gerektirmez)
+## Hızlı Başlangıç
 
-- **PHP hiÃ§ olmadan (her iÅŸletim sistemi):** `Tarayici-Demo/Tarayıcı Önizleme.html` dosyasÄ±na Ã§ift tÄ±klayÄ±n. Sunucu, kurulum, veritabanÄ± veya internet gerekmez; sohbet, bilgi bankasÄ±, istatistik ve deÄŸerlendirme tek sayfada Ã§alÄ±ÅŸÄ±r (veriler tarayÄ±cÄ± `localStorage`'Ä±nda tutulur).
-- **Tam sÃ¼rÃ¼m (Windows, yine kurulumsuz):** `BASLAT.bat`'a Ã§ift tÄ±klayÄ±n. Paketteki **`php/php.exe`** (taÅŸÄ±nabilir PHP 8.5) otomatik kullanÄ±lÄ±r â†’ **http://127.0.0.1:8765**
-- **Kendi PHP'nizle:** `php -S 127.0.0.1:8765 -t public`
+### 1) PHP gerektirmeyen demo (en kolay)
+PHP kurulu değilse veya hızlıca incelemek istiyorsanız:
 
-Tam sÃ¼rÃ¼mde veritabanÄ± otomatik olarak `data/healthai.sqlite` dosyasÄ±nda oluÅŸturulur; API anahtarÄ± tanÄ±mlÄ± deÄŸilse **yerel TÃ¼rkÃ§e bilgi tabanÄ±** (`data/knowledge_base.json`) ile Ã§alÄ±ÅŸÄ±r. TÃ¼m POST/DELETE istekleri **CSRF token** ile korunur (`meta[name="csrf-token"]` + `X-CSRF-TOKEN`).
+- `Tarayici-Demo/Tarayıcı Önizleme.html` dosyasına çift tıklayın  
+  (veya `BASLAT-DEMO.bat`)
 
-## Sayfalar ve Ã¶zellikler
+Bu sürüm sunucu/kurulum gerektirmez; tarayıcıda yerel olarak çalışır. Geçmiş ve değerlendirme verileri tarayıcı `localStorage` alanında tutulur.
 
-| Sayfa | Ã–zellikler |
+### 2) Tam sürüm (PHP)
+Windows’ta:
+
+- `BASLAT.bat` dosyasına çift tıklayın  
+- Tarayıcıda `http://127.0.0.1:8765` açılır
+- Siyah pencere sunucudur; kapatmayın.
+
+Paket içinde `php/php.exe` varsa `BASLAT.bat` onu otomatik kullanır. Manuel çalıştırmak için:
+
+```bat
+php -S 127.0.0.1:8765 -t public
+```
+
+> PHP yoksa demo sürümünü (`Tarayici-Demo/Tarayıcı Önizleme.html`) kullanabilirsiniz.
+
+## Proje Yapısı
+
+```text
+.
+├─ public/                 # Web arayüzü ve API uç noktaları (PHP)
+│  ├─ index.php            # Sohbet ekranı
+│  ├─ bilgi-bankasi.php    # Bilgi bankası
+│  ├─ panel.php            # İstatistik paneli
+│  ├─ degerlendirme.php    # Değerlendirme ekranı
+│  └─ api/                 # chat, history, auth, stats, evaluation
+├─ src/                    # PHP sınıfları (DB, CSRF, AI, bilgi tabanı)
+├─ config/config.php       # Uygulama ayarları
+├─ data/knowledge_base.json# Örnek Türkçe bilgi tabanı
+├─ database/schema.sql     # MySQL tablo şeması
+├─ evaluation/             # Test soruları ve otomatik ön değerlendirme betiği
+├─ Tarayici-Demo/          # PHP gerektirmeyen tarayıcı demosu
+├─ BASLAT.bat              # Tam sürüm başlatıcı (PHP)
+├─ BASLAT-DEMO.bat         # Demo başlatıcı
+├─ KURULUM_VE_ILK_ACILIS.md# Ayrıntılı kurulum/açılış rehberi
+└─ README.md
+```
+
+## Sayfalar (Tam sürüm)
+
+| Sayfa | Açıklama |
 |---|---|
-| `index.php` | Gradyan/dot-grid arka planlÄ± hero, "GÃ¼venilir Kaynak Paneli", istatistik ÅŸeridi, sohbet, Ã¶rnek sorular, kaynak atÄ±flarÄ±, yanÄ±t sÃ¼resi, yan sidebar (hÄ±zlÄ± eriÅŸim + uyarÄ± + soru geÃ§miÅŸi), toast bildirimleri |
-| `bilgi-bankasi.php` | 16 kayÄ±tlÄ±k TÃ¼rkÃ§e bilgi tabanÄ±; kategori sekmeleri ve arama, kaynak baÄŸlantÄ±larÄ± |
-| `panel.php` | Ä°statistik paneli: toplam soru, ortalama yanÄ±t sÃ¼resi, mod daÄŸÄ±lÄ±mÄ± (Yerel / YZ API), kategori Ã§ubuklarÄ±, son sorular tablosu |
-| `degerlendirme.php` | Raporun 11. bÃ¶lÃ¼mÃ¼ndeki **1â€“5 puanlÄ±k 4 Ã¶lÃ§Ã¼t** iÃ§in 24 soruluk Ã¶rnek test kÃ¼mesi; yanÄ±t Ã¼retimi, puan kaydÄ±, ortalama ve 100'lÃ¼k kalite puanÄ± |
-| `api/chat.php` | Soru â†’ yanÄ±t â†’ kayÄ±t; uzunluk + dakikalÄ±k hÄ±z sÄ±nÄ±rÄ± + CSRF |
-| `api/history.php` | GeÃ§miÅŸ listeleme / temizleme (CSRF) |
-| `api/auth.php` | KayÄ±t, giriÅŸ, Ã§Ä±kÄ±ÅŸ (`password_hash` / `password_verify`, CSRF) |
-| `api/stats.php` | Panel ve istatistik ÅŸeridi iÃ§in JSON Ã¶zet |
-| `api/evaluation.php` | DeÄŸerlendirme puanlarÄ±nÄ± kaydetme / listeleme (CSRF) |
+| `public/index.php` | Sohbet, örnek sorular, kaynak gösterimi, geçmiş |
+| `public/bilgi-bankasi.php` | Bilgi tabanı kayıtları, kategori/arama |
+| `public/panel.php` | Kullanım istatistikleri |
+| `public/degerlendirme.php` | 1–5 puanlama ile değerlendirme |
+| `public/api/chat.php` | Soru–yanıt ve kayıt (CSRF + hız/uzunluk sınırı) |
+| `public/api/history.php` | Geçmiş listeleme/temizleme |
+| `public/api/auth.php` | Kayıt/giriş/çıkış |
+| `public/api/stats.php` | İstatistik özeti |
+| `public/api/evaluation.php` | Değerlendirme kayıtları |
 
-## Yapay zekÃ¢ API'sini etkinleÅŸtirme
+## İsteğe Bağlı: YZ API Bağlama
 
-OpenAI uyumlu herhangi bir uÃ§ nokta (OpenAI, yerel Ollama `v1`, vb.):
+OpenAI uyumlu bir uç nokta kullanılabilir (OpenAI, yerel Ollama vb.). API anahtarı yoksa uygulama yerel bilgi tabanı ile çalışmaya devam eder.
 
 ```powershell
 $env:AI_API_KEY = "sk-..."
 $env:AI_MODEL   = "gpt-4o-mini"
-# Opsiyonel: $env:AI_API_BASE = "http://localhost:11434/v1"
-php -S 127.0.0.1:8765 -t "C:\Users\Excaliburr\Desktop\HealthAI-Prototip\public"
+# İsteğe bağlı:
+# $env:AI_API_BASE = "http://localhost:11434/v1"
+php -S 127.0.0.1:8765 -t public
 ```
 
-API modunda yerel bilgi tabanÄ±ndan seÃ§ilen ilgili kayÄ±tlar **RAG baÄŸlamÄ±** olarak gÃ¶nderilir; API eriÅŸilemezse otomatik olarak yerel moda dÃ¼ÅŸÃ¼lÃ¼r.
+API modunda ilgili bilgi tabanı kayıtları bağlam (RAG) olarak gönderilir. API hatasında sistem yerel moda döner.
 
-## MySQL kullanmak isterseniz
+## İsteğe Bağlı: MySQL
 
-1. MySQL sunucusunda `database/schema.sql` dosyasÄ±nÄ± Ã§alÄ±ÅŸtÄ±rÄ±n (`users`, `conversations`, `evaluations`).
-2. Ortam deÄŸiÅŸkenlerini tanÄ±mlayÄ±n:
+Varsayılan veritabanı SQLite’tır (`data/healthai.sqlite`, otomatik oluşur). MySQL kullanmak için:
+
+1. `database/schema.sql` dosyasını çalıştırın.
+2. Ortam değişkenlerini ayarlayın:
 
 ```powershell
 $env:MYSQL_HOST = "127.0.0.1"
 $env:MYSQL_DATABASE = "healthai"
 $env:MYSQL_USER = "root"
 $env:MYSQL_PASSWORD = "..."
-php -S 127.0.0.1:8765 -t "C:\Users\Excaliburr\Desktop\HealthAI-Prototip\public"
+php -S 127.0.0.1:8765 -t public
 ```
 
-`MYSQL_HOST` tanÄ±mlÄ±ysa PDO ile MySQL, aksi hÃ¢lde otomatik SQLite kullanÄ±lÄ±r.
+## Otomatik Ön Değerlendirme
 
-## Otomatik Ã¶n deÄŸerlendirme
-
-```powershell
-php "C:\Users\Excaliburr\Desktop\HealthAI-Prototip\evaluation\run_eval.php"
+```bat
+php evaluation\run_eval.php
 ```
 
-DÃ¶rt nitel Ã¶lÃ§Ã¼t iÃ§in sezgisel tahmin ve yanÄ±t sÃ¼resi (ms) Ã¼retir. Son 4 soru **bilgi tabanÄ± dÄ±ÅŸÄ±** olup gÃ¼venli geri Ã§ekilme davranÄ±ÅŸÄ±nÄ± test eder. GerÃ§ek akademik deÄŸerlendirme iÃ§in `degerlendirme.php` Ã¼zerinden uzman puanlamasÄ± yapÄ±lmalÄ±dÄ±r.
+Bu betik örnek sorular için temel bir ön değerlendirme çıktısı üretir. Akademik değerlendirme için arayüzdeki puanlama ekranı kullanılmalıdır.
 
-## Notlar
+## Güvenlik ve Sınırlamalar
 
-- `data/knowledge_base.json` iÃ§indeki kaynaklar prototip amaÃ§lÄ± Ã¶rnek NIH/MedlinePlus ve WHO baÄŸlantÄ±larÄ±dÄ±r; teslim Ã¶ncesinde **abachaa/MedQuAD (CC BY 4.0)** kayÄ±tlarÄ±yla doÄŸrulanÄ±p atÄ±f ekleyin.
-- GÃ¼venlik: CSRF token, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, hazÄ±rlanmÄ±ÅŸ SQL, `password_hash`, `textContent` ile XSS gÃ¼venli istemci render.
+- Bu sistem doktor değildir; tanı/tedavi önermez.
+- CSRF token kontrolü, hazırlanmış SQL sorguları, `password_hash`/`password_verify` kullanımı ve temel güvenlik başlıkları uygulanmıştır.
+- Bilgi tabanı prototip amaçlı örnek içerik içerir. Akademik kullanımda kaynak doğrulaması ve atıf (örn. MedQuAD, CC BY 4.0) yapılmalıdır.
 
+## Dokümantasyon
+
+- Ayrıntılı kurulum ve ilk açılış: [KURULUM_VE_ILK_ACILIS.md](KURULUM_VE_ILK_ACILIS.md)
+- Sunum dosyası: `HealthAI Sunum.pdf`
+
+## Lisans / Atıf Notu
+
+Projedeki örnek sağlık içerikleri ve kaynak bağlantıları bilgilendirme amaçlıdır. Kullanılan dış veri setleri/kaynaklar için ilgili lisans ve atıf koşullarına uyulmalıdır.
